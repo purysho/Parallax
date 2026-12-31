@@ -1,0 +1,75 @@
+name: Build Desktop App
+on:
+  workflow_dispatch:
+    inputs:
+      publish_release:
+        description: 'Publish GitHub Release with installers (requires matching version tag or will set release tag)'
+        required: true
+        type: boolean
+        default: false
+      release_tag:
+        description: 'Release tag to publish (e.g. v0.1.0) — only used when publishing'
+        required: false
+        type: string
+        default: ''
+  push:
+    tags: ['v*']
+permissions: { contents: write }
+jobs:
+  build:
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - { os: windows-latest, artifact: 'Parallax-Windows-Setup.exe' }
+          - { os: macos-latest, artifact: 'Parallax-macOS.dmg' }
+          - { os: ubuntu-latest, artifact: 'Parallax-Linux.AppImage' }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20', cache: npm }
+      - run: npm ci
+      - run: npm test
+      - name: Validate tag matches version
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: bash
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          VER=$(node -p "require('./package.json').version")
+          if [ "$TAG" != "$VER" ]; then echo "Tag $TAG != package version $VER"; exit 1; fi
+      - name: Build desktop installer
+        run: npx electron-builder --publish never
+        env: { GH_TOKEN: '${{ secrets.GITHUB_TOKEN }}' }
+      - name: Verify expected artifact
+        shell: bash
+        run: |
+          ls -la dist-desktop/
+          test -f "dist-desktop/${{ matrix.artifact }}" || { echo "Missing ${{ matrix.artifact }}"; exit 1; }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: parallax-${{ matrix.os }}
+          path: dist-desktop/${{ matrix.artifact }}
+          if-no-files-found: error
+  release:
+    if: >-
+      startsWith(github.ref, 'refs/tags/') ||
+      (github.event_name == 'workflow_dispatch' && inputs.publish_release)
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: artifacts, merge-multiple: true }
+      - name: Checksums and release
+        shell: bash
+        env:
+          GH_TOKEN: '${{ secrets.GITHUB_TOKEN }}'
+          TAG: '${{ inputs.release_tag || github.ref_name }}'
+        run: |
+          cd artifacts && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt && cd ..
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" artifacts/* --clobber
+          else
+            gh release create "$TAG" artifacts/* --title "Parallax $TAG" --notes "Technical preview. Unsigned installers — see README. Verify with SHA256SUMS.txt."
+          fi

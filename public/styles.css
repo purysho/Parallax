@@ -1,0 +1,47 @@
+:root{--bg:#F8F9FB;--surface:#fff;--ink:#18263A;--muted:#435267;--primary:#126A69;--primary-on:#fff;--border:#CBD4DE;--focus:#875500;--caution:#FFF2D4;--error:#9A2534;--ok:#0F5C3F}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:var(--primary)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+header.top{background:var(--surface);border-bottom:1px solid var(--border);padding:14px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.brand{font-weight:800;font-size:22px;letter-spacing:.02em}.brand small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+main{max-width:1200px;margin:0 auto;padding:20px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px;margin:14px 0}
+.btn{background:var(--primary);color:var(--primary-on);border:1px solid var(--primary);border-radius:10px;padding:10px 18px;font-size:16px;cursor:pointer;min-height:44px;font-weight:600}
+.btn.secondary{background:#fff;color:var(--primary)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--border)}
+.btn.danger{background:#fff;color:var(--error);border-color:var(--error)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid2{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:840px){.grid2{grid-template-columns:1fr 1fr}}
+.charts{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:840px){.charts{grid-template-columns:1fr 1fr}}
+.chartcard{background:#fff;border:1px solid var(--border);border-radius:12px;padding:12px}
+.chart{width:100%;height:auto;display:block}
+.grid{stroke:#DCE3EC;stroke-width:1}.axis{stroke:#435267;stroke-width:1.5}
+.bar{fill:#126A69;stroke:#18263A;stroke-width:.8}
+.line{fill:none;stroke:#18263A;stroke-width:2.5}
+.pt{fill:#fff;stroke:#18263A;stroke-width:2}
+.tick{font-size:12px;fill:#435267}.val{font-size:13px;font-weight:600;fill:#18263A}
+.tblwrap{overflow-x:auto}
+table{border-collapse:collapse;margin:8px 0}caption{text-align:left;font-weight:600;padding:6px 0}
+th,td{border:1px solid var(--border);padding:8px 12px;text-align:left}th{background:#EEF2F6}
+fieldset{border:1px solid var(--border);border-radius:10px;margin:12px 0}
+label{display:block;margin:6px 0}input[type=text],input[type=number],select{font-size:16px;padding:10px;border:1px solid var(--border);border-radius:8px;min-height:44px;max-width:100%}
+input[type=checkbox],input[type=radio]{width:20px;height:20px;accent-color:var(--primary)}
+.opt{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--border);border-radius:10px;padding:12px;margin:8px 0;cursor:pointer}
+.opt:has(input:checked){border-color:var(--primary);outline:2px solid var(--primary)}
+.feedback{border-radius:10px;padding:14px;margin:12px 0}
+.fb-ok{background:#E6F4EE;border:1px solid var(--ok)}.fb-no{background:#FBECEE;border:1px solid var(--error)}.fb-help{background:var(--caution);border:1px solid #B99000}
+.muted{color:var(--muted)}.pill{display:inline-block;background:#EEF2F6;border:1px solid var(--border);border-radius:999px;padding:2px 10px;font-size:13px;margin:2px}
+.viewtag{font-weight:700;background:var(--ink);color:#fff;border-radius:6px;padding:2px 8px;display:inline-block}
+details{margin:10px 0}
+progress{width:100%;height:14px}
+.board body,.board main{max-width:none}.board{font-size:24px}.board .chartcard{padding:20px}
+.printsheet{background:#fff;color:#000;padding:20px}
+@media print{header.top,.noprint,button,nav,input,select,fieldset.repair{display:none!important}body{background:#fff}.card,.chartcard{border:1px solid #999;break-inside:avoid}.pagebreak{break-before:page}}
+@page{margin:14mm}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (forced-colors:active){.bar{fill:CanvasText}.line{stroke:CanvasText}.pt{fill:Canvas}}
