@@ -1,6 +1,6 @@
 # Parallax — cumulative handoff
 
-Spec: PX-SRS-001 rev 1.0 · App 0.1.0 (technical preview) · Engine/content 1.0.0 · Schema 1
+Spec: PX-SRS-001 rev 1.0 · App 0.1.1 (technical preview, tag v0.1.1 pushed; downloads live) · Engine/content 1.0.0 · Schema 1
 Status: **Internal RC / technical preview candidate.** B09 (educator validation, owner naming/licence sign-off, real classroom pilot) **NOT RUN** — not simulated. Do not claim v1.0.
 
 ## What actually works (verified in preview browser)
@@ -23,7 +23,7 @@ D-ext2: Electron wrapper (contextIsolation+sandbox, no Node in renderer) reusing
 D-ext3: PC rendered as one chart + claim-card checks (per spec §7.7), not a fake second chart.
 
 ## Artifacts
-Source in repo root. `public/` = web app. `.github/workflows/{ci,pages,release}.yml`. `electron/main.cjs`. Version consistent: package.json 0.1.0 ↔ release tag check in workflow.
+Source in repo root. `public/` = web app. `.github/workflows/{ci,pages,release}.yml`. `electron/main.cjs`. Version consistent: package.json 0.1.1 ↔ release tag check in workflow. README badges and in-app home download links point at the live `releases/latest/download/` assets.
 
 ## Resume
 Read spec + this file, run `npm test`, then continue first open gate: verify standalone file:// download, then B09 human review.

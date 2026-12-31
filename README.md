@@ -15,13 +15,13 @@ Parallax is a free, offline-capable data-literacy investigation laboratory. Stud
 - **Live web app:** https://purysho.github.io/Parallax/ *(deploy via Actions → Deploy GitHub Pages → Run workflow; see `GITHUB_SETUP.md` given)*.
 - No account, no internet needed after you have the files. Teachers can also download a standalone student HTML activity from the teacher generator.
 
-## Download (desktop, pending first release)
+## Download (desktop)
 
-Installers are produced by the **Build Desktop App** workflow and attached to GitHub Releases. Until the first release is published these links intentionally do not resolve — use the web app or clone the source.
+Desktop installers for the latest release (v0.1.1) are attached to GitHub Releases by the **Build Desktop App** workflow — click a badge below to download directly:
 
-[![Windows](https://img.shields.io/badge/Download_for_Windows-Pending-lightgrey?style=for-the-badge&logo=windows)](https://github.com/purysho/Parallax/releases/latest/download/Parallax-Windows-Setup.exe)
-[![macOS](https://img.shields.io/badge/Download_for_macOS-Pending-lightgrey?style=for-the-badge&logo=apple)](https://github.com/purysho/Parallax/releases/latest/download/Parallax-macOS.dmg)
-[![Linux](https://img.shields.io/badge/Download_for_Linux-Pending-lightgrey?style=for-the-badge&logo=linux)](https://github.com/purysho/Parallax/releases/latest/download/Parallax-Linux.AppImage)
+[![Windows](https://img.shields.io/badge/Download_for_Windows-.exe-0078D4?style=for-the-badge&logo=windows)](https://github.com/purysho/Parallax/releases/latest/download/Parallax-Windows-Setup.exe)
+[![macOS](https://img.shields.io/badge/Download_for_macOS-.dmg-000000?style=for-the-badge&logo=apple)](https://github.com/purysho/Parallax/releases/latest/download/Parallax-macOS.dmg)
+[![Linux](https://img.shields.io/badge/Download_for_Linux-.AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/purysho/Parallax/releases/latest/download/Parallax-Linux.AppImage)
 
 > Installers are **unsigned** (no paid code-signing/notarisation in this free project). Your OS may warn on first open; verify downloads with the `SHA256SUMS.txt` attached to the release. Do not disable OS security protections globally.
 
@@ -62,7 +62,7 @@ Accessibility: keyboard-operable controls, data tables and text alternatives for
 
 ## Status
 
-**v0.1.0 technical preview.** Educator validation (B09) is an external gate and has **not** been claimed or performed. Known limits: six families only (no CSV import, dual-axis editor, or real datasets in P0); installers unsigned; cross-browser testing is CI-assisted, not a certification.
+**v0.1.1 technical preview** (latest release). Educator validation (B09) is an external gate and has **not** been claimed or performed. Known limits: six families only (no CSV import, dual-axis editor, or real datasets in P0); installers unsigned; cross-browser testing is CI-assisted, not a certification.
 
 ## Licence & attribution
 

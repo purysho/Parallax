@@ -56,7 +56,11 @@ function renderHome(){
  <p>These are <strong>fictional datasets</strong>. Compare the pictures, then check the numbers. Change one presentation decision, hold the data constant, and see what perception changes — and what facts do not.</p>
  <p class="muted">Free, offline, no account. A labelled nonzero <em>line</em> axis can be legitimate for inspecting change; a cropped <em>bar</em> axis distorts size comparisons. Parallax teaches the purpose, not a slogan.</p>
  <div class="row"><button class="btn" id="go-teach">Create an activity</button><button class="btn secondary" id="go-prac">Practise now</button></div>
- <p class="muted" style="margin-top:12px">Downloads: <span class="pill">Windows installer — pending first release</span> <span class="pill">macOS — pending</span> <span class="pill">Linux — pending</span> · The web app below works fully offline via exported files.</p></div>
+ <p class="muted" style="margin-top:12px">Desktop downloads (v0.1.1):
+ <a class="pill" href="https://github.com/purysho/Parallax/releases/latest/download/Parallax-Windows-Setup.exe">Windows .exe</a>
+ <a class="pill" href="https://github.com/purysho/Parallax/releases/latest/download/Parallax-macOS.dmg">macOS .dmg</a>
+ <a class="pill" href="https://github.com/purysho/Parallax/releases/latest/download/Parallax-Linux.AppImage">Linux .AppImage</a>
+ · This web app also works fully offline via exported files.</p></div>
  <div class="card"><h2>How it works</h2><ol>
  <li><strong>Teacher:</strong> choose topics (bar baseline, line zoom, time interval, time window, denominators, percent vs percentage points), level and 5, 10 or 15 investigations. Each investigation has 3 checks.</li>
  <li><strong>Generate</strong> a reproducible pack from a seed, preview it, then download a standalone student HTML file or print a worksheet with a separate answer key.</li>
